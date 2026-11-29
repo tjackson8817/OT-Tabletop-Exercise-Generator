@@ -9,8 +9,8 @@
    team would actually use in a real event.
    ===================================================================== */
 
-const SCENARIO_VERSION = "1.0.0";
-const SCENARIO_DATE = "2026-07-21";
+const SCENARIO_VERSION = "1.1.0";
+const SCENARIO_DATE = "2026-11-21";
 
 const OBJECTIVE_CATEGORIES = [
   { id: "detection", label: "Detection & Triage" },
@@ -30,7 +30,7 @@ const SCENARIOS = [
     industryFit: "all",
     linkedPlaybook: "Unauthorized Remote Access",
     primaryTactics: ["Initial Access", "Lateral Movement"],
-    modeledOn: "Loosely modeled on the Oldsmar, Florida water treatment incident (2021).",
+    modeledOn: "Loosely modeled on the Oldsmar, Florida water treatment incident as reported in 2021. (In 2023 the city's former manager said the event was most likely employee error rather than an intrusion; the scenario uses the incident as originally reported.)",
     injects: [
       {
         timeMarker: "T+0 min",

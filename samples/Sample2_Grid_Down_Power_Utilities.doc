@@ -1,0 +1,126 @@
+﻿
+  <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>Tabletop Exercise Report</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  <style>
+  body { font-family: Calibri, Arial, sans-serif; color: #1a1a1a; font-size: 11pt; }
+  h1 { color: #1F3864; font-size: 22pt; margin-bottom: 4pt; }
+  h2 { color: #1F3864; font-size: 15pt; margin-top: 22pt; border-bottom: 2pt solid #1F3864; padding-bottom: 4pt; }
+  h3 { color: #5B4B8A; font-size: 12pt; margin-top: 16pt; }
+  .cover { text-align: center; margin-top: 90pt; }
+  .cover .company { font-size: 16pt; font-weight: bold; color: #1F3864; letter-spacing: 1pt; }
+  .cover .tagline { font-size: 11pt; color: #595959; font-style: italic; margin-bottom: 40pt; }
+  .cover .title { font-size: 24pt; font-weight: bold; color: #5B4B8A; }
+  .meta-table td { padding: 3pt 10pt 3pt 0; font-size: 10.5pt; }
+  .meta-label { color: #595959; }
+  table.report-table { border-collapse: collapse; width: 100%; margin: 8pt 0 14pt 0; }
+  table.report-table th { background: #1F3864; color: white; padding: 6pt 8pt; font-size: 9pt; text-align: left; }
+  table.report-table td { border: 1pt solid #cccccc; padding: 6pt 8pt; font-size: 9pt; }
+  .inject-box { border: 1pt solid #cccccc; border-left: 4pt solid #5B4B8A; padding: 8pt 12pt; margin: 10pt 0; }
+  .inject-time { font-weight: bold; color: #5B4B8A; font-size: 9.5pt; text-transform: uppercase; }
+  .rating-met { color: #2E7D32; font-weight: bold; }
+  .rating-partial { color: #B7950B; font-weight: bold; }
+  .rating-gap { color: #C0392B; font-weight: bold; }
+  .rating-none { color: #7F8C8D; }
+  .page-break { page-break-before: always; }
+  .note { font-size: 9.5pt; color: #595959; font-style: italic; }
+  .approval-table { border-collapse: collapse; margin-top: 20pt; width: 100%; }
+  .approval-table td { border-bottom: 1pt solid #999999; padding: 18pt 8pt 4pt 0; font-size: 10pt; }
+  .approval-table .al { color: #595959; font-size: 8.5pt; }
+</style></head>
+  <body>
+    <div class="cover">
+      <div class="company">SALE FISH MARKETING AND CONSULTING</div>
+      <div class="tagline">OT Cybersecurity Practice</div>
+      <div class="title">Tabletop Exercise Report</div>
+      <p style="margin-top:30pt; font-size:13pt; font-weight:bold;">Annual Grid Resilience Tabletop</p>
+      <p style="font-size:11pt;">Scenario: Grid Down</p>
+      <p style="font-size:11pt; color:#595959;">Exercise date: 2026-10-08</p>
+      <p style="font-size:10pt; color:#595959;">Report generated November 21, 2026</p>
+    </div>
+
+    <div class="page-break"></div>
+    <h1>Exercise Summary</h1>
+    <table class="meta-table">
+      <tr><td class="meta-label">Scenario:</td><td>Grid Down</td><td class="meta-label">Linked Playbook:</td><td>SIS-Adjacent Event</td></tr>
+      <tr><td class="meta-label">Industry:</td><td>Power &amp; Utilities</td><td class="meta-label">Primary ATT&amp;CK Tactics:</td><td>Execution, Impair Process Control, Impact</td></tr>
+      <tr><td class="meta-label">Facilitator:</td><td>Thomas Jackson, Sale Fish Marketing and Consulting</td><td class="meta-label">Exercise Date:</td><td>2026-10-08</td></tr>
+      <tr><td class="meta-label">Participants:</td><td colspan="3">VP Transmission &amp; Distribution; SCADA Manager; System Operations Supervisor; Substation Maintenance Lead; CISO; Compliance Manager; Media Relations</td></tr>
+    </table>
+    <p><strong>Premise:</strong> Multiple substations report simultaneous, unexpected breaker operations, with no corresponding operator commands in the SCADA log.</p>
+    <p class="note">Loosely modeled on the 2016 Kyiv substation attack (Industroyer/CrashOverride).</p>
+    <p>This exercise surfaced <strong>1 gap(s)</strong> in the objectives scorecard and <strong>0 gap(s)</strong> flagged during individual inject discussions.</p>
+
+    <div class="page-break"></div>
+    <h1>Inject-by-Inject Record</h1>
+    
+    <div class="inject-box">
+      <div class="inject-time">Inject 1 — T+0 min</div>
+      <p>Within a two-minute window, three substations report breaker operations that opened multiple circuits, causing an outage affecting a portion of the service territory. No operator issued these commands from the SCADA control center.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>This is a multi-site event with immediate customer impact. Who is in your first call, and within how many minutes?</li><li>Do you attempt to close the breakers and restore service immediately, or hold off until you understand what's happening? What's the safety argument either way?</li></ul>
+      <p><strong>Facilitator notes:</strong> System Operations Supervisor named the first call list immediately (SCADA Manager, VP T&amp;D, CISO) and set a 10-minute target. Strong debate on re-closing breakers: the group agreed not to re-close remotely until the command source was understood, and to dispatch crews for manual switching instead.</p>
+      <p><strong>Assessment:</strong> <span class="rating-met">Well Handled</span></p>
+    </div>
+    <div class="inject-box">
+      <div class="inject-time">Inject 2 — T+15 min</div>
+      <p>SCADA engineering confirms the breaker-open commands used a legitimate protocol and a valid, previously-authorized source address — but that source is a jump host that should only be used for maintenance windows, and no maintenance window was scheduled.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>The commands were 'legitimate' at the protocol level. What does this tell you about the limits of protocol-level trust alone?</li><li>What is your immediate containment action for that specific jump host, and does it affect other substations beyond the three already hit?</li></ul>
+      <p><strong>Facilitator notes:</strong> Good recognition that 'valid protocol, valid source' does not mean authorized. Agreed to disable the jump host account and pull its network cable. However, nobody could confirm whether the same jump host reaches other substations — the asset inventory doesn't record which jump hosts reach which sites.</p>
+      <p><strong>Assessment:</strong> <span class="rating-partial">Partially Handled</span></p>
+    </div>
+    <div class="inject-box">
+      <div class="inject-time">Inject 3 — T+1 hr</div>
+      <p>Two additional substations report attempted (but unsuccessful, due to a manually-disconnected control path) breaker commands from the same source in the past 20 minutes.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>This looks like an ongoing, active, multi-site attack rather than a single event. Does this trigger any different level of organizational response?</li><li>What are your mandatory regulatory reporting obligations at this point, and has that clock already started whether or not you've formally acknowledged it?</li></ul>
+      <p><strong>Facilitator notes:</strong> Escalated to the full crisis team. Compliance Manager knew a regulatory report is required but was unsure of the exact deadline and whether it starts at detection or at confirmation. Group realized the reporting clock had likely already started at T+0.</p>
+      <p><strong>Assessment:</strong> <span class="rating-partial">Partially Handled</span></p>
+    </div>
+    <div class="inject-box">
+      <div class="inject-time">Inject 4 — T+6 hr</div>
+      <p>Service has been restored to all affected customers through manual switching. Media and regulators are both requesting updates.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>Who is your single point of contact for external communications, and what can you say without compromising the ongoing investigation?</li><li>What is the single biggest architectural change this event argues for, and who owns making the business case for it?</li></ul>
+      <p><strong>Facilitator notes:</strong> Media Relations had a holding statement template ready and a single spokesperson identified. VP T&amp;D framed the business case for removing persistent remote paths into substations. A clear owner was named.</p>
+      <p><strong>Assessment:</strong> <span class="rating-met">Well Handled</span></p>
+    </div>
+
+    <div class="page-break"></div>
+    <h1>Objectives Scorecard</h1>
+    <table class="report-table"><tr><th>Objective Category</th><th>Assessment</th></tr>
+    <tr><td>Detection &amp; Triage</td><td><span class="rating-met">Well Handled</span></td></tr>
+  
+    <tr><td>Containment Decision-Making</td><td><span class="rating-partial">Partially Handled</span></td></tr>
+  
+    <tr><td>Communication &amp; Escalation</td><td><span class="rating-met">Well Handled</span></td></tr>
+  
+    <tr><td>Regulatory Awareness</td><td><span class="rating-gap">Gap Identified</span></td></tr>
+  
+    <tr><td>Recovery &amp; Continuity</td><td><span class="rating-met">Well Handled</span></td></tr>
+  </table>
+
+    <h2>Lessons Learned</h2>
+    <p>Operations and communications performed well. Manual switching restored service quickly and the team showed good restraint on remote re-closing. The main gaps were knowing which jump hosts reach which substations and knowing exactly when regulatory reporting deadlines start.</p>
+
+    <h2>Follow-Up Actions</h2>
+    <table class="report-table"><tr><th>Action</th><th>Owner</th><th>Due Date</th><th>Status</th></tr>
+    <tr><td>Map every remote access path (jump hosts, VPNs, vendor links) to the substations it reaches</td><td>SCADA Manager</td><td>2026-12-01</td><td>In Progress</td></tr>
+  
+    <tr><td>Write a one-page regulatory reporting timeline (triggers, deadlines, who files) into the IR plan</td><td>Compliance Manager</td><td>2026-11-15</td><td>Open</td></tr>
+  
+    <tr><td>Require jump host access only during scheduled maintenance windows, with automatic disable</td><td>CISO</td><td>2027-01-31</td><td>Open</td></tr>
+  </table>
+
+    <h2>Sign-Off</h2>
+    <table class="approval-table">
+      <tr><td style="width:33%;">Thomas Jackson, Sale Fish Marketing and Consulting</td><td style="width:33%;"></td><td style="width:33%;">November 21, 2026</td></tr>
+      <tr><td class="al">Facilitator</td><td class="al">Reviewed By</td><td class="al">Date</td></tr>
+    </table>
+
+    <div class="page-break"></div>
+    <h1>Methodology Note</h1>
+    <p>This exercise was generated by the Sale Fish Marketing and Consulting OT Tabletop Exercise Generator, using a scenario library modeled loosely on documented ICS incidents and cross-referenced to the same playbook library used by the companion OT Incident Response Companion tool. Findings from this exercise — particularly any gaps identified in the objectives scorecard — should feed back into your organization's incident response plan, training program, and Risk Register.</p>
+    <p class="note">Scenario library v1.1.0 (2026-11-21)</p>
+  </body></html>

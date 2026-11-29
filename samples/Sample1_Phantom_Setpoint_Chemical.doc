@@ -1,0 +1,128 @@
+﻿
+  <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>Tabletop Exercise Report</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  <style>
+  body { font-family: Calibri, Arial, sans-serif; color: #1a1a1a; font-size: 11pt; }
+  h1 { color: #1F3864; font-size: 22pt; margin-bottom: 4pt; }
+  h2 { color: #1F3864; font-size: 15pt; margin-top: 22pt; border-bottom: 2pt solid #1F3864; padding-bottom: 4pt; }
+  h3 { color: #5B4B8A; font-size: 12pt; margin-top: 16pt; }
+  .cover { text-align: center; margin-top: 90pt; }
+  .cover .company { font-size: 16pt; font-weight: bold; color: #1F3864; letter-spacing: 1pt; }
+  .cover .tagline { font-size: 11pt; color: #595959; font-style: italic; margin-bottom: 40pt; }
+  .cover .title { font-size: 24pt; font-weight: bold; color: #5B4B8A; }
+  .meta-table td { padding: 3pt 10pt 3pt 0; font-size: 10.5pt; }
+  .meta-label { color: #595959; }
+  table.report-table { border-collapse: collapse; width: 100%; margin: 8pt 0 14pt 0; }
+  table.report-table th { background: #1F3864; color: white; padding: 6pt 8pt; font-size: 9pt; text-align: left; }
+  table.report-table td { border: 1pt solid #cccccc; padding: 6pt 8pt; font-size: 9pt; }
+  .inject-box { border: 1pt solid #cccccc; border-left: 4pt solid #5B4B8A; padding: 8pt 12pt; margin: 10pt 0; }
+  .inject-time { font-weight: bold; color: #5B4B8A; font-size: 9.5pt; text-transform: uppercase; }
+  .rating-met { color: #2E7D32; font-weight: bold; }
+  .rating-partial { color: #B7950B; font-weight: bold; }
+  .rating-gap { color: #C0392B; font-weight: bold; }
+  .rating-none { color: #7F8C8D; }
+  .page-break { page-break-before: always; }
+  .note { font-size: 9.5pt; color: #595959; font-style: italic; }
+  .approval-table { border-collapse: collapse; margin-top: 20pt; width: 100%; }
+  .approval-table td { border-bottom: 1pt solid #999999; padding: 18pt 8pt 4pt 0; font-size: 10pt; }
+  .approval-table .al { color: #595959; font-size: 8.5pt; }
+</style></head>
+  <body>
+    <div class="cover">
+      <div class="company">SALE FISH MARKETING AND CONSULTING</div>
+      <div class="tagline">OT Cybersecurity Practice</div>
+      <div class="title">Tabletop Exercise Report</div>
+      <p style="margin-top:30pt; font-size:13pt; font-weight:bold;">Q3 Control Integrity Drill — Phantom Setpoint</p>
+      <p style="font-size:11pt;">Scenario: The Phantom Setpoint</p>
+      <p style="font-size:11pt; color:#595959;">Exercise date: 2026-09-17</p>
+      <p style="font-size:10pt; color:#595959;">Report generated November 21, 2026</p>
+    </div>
+
+    <div class="page-break"></div>
+    <h1>Exercise Summary</h1>
+    <table class="meta-table">
+      <tr><td class="meta-label">Scenario:</td><td>The Phantom Setpoint</td><td class="meta-label">Linked Playbook:</td><td>Unauthorized Control Command</td></tr>
+      <tr><td class="meta-label">Industry:</td><td>Chemical</td><td class="meta-label">Primary ATT&amp;CK Tactics:</td><td>Execution, Impair Process Control, Evasion</td></tr>
+      <tr><td class="meta-label">Facilitator:</td><td>Thomas Jackson, Sale Fish Marketing and Consulting</td><td class="meta-label">Exercise Date:</td><td>2026-09-17</td></tr>
+      <tr><td class="meta-label">Participants:</td><td colspan="3">Plant Manager; Operations Superintendent; Lead Controls Engineer; Process Safety Engineer; IT Security Lead; EHS Manager; Corporate Communications</td></tr>
+    </table>
+    <p><strong>Premise:</strong> A control engineer reviewing historian trends notices a control loop is behaving as though a setpoint changed, but the HMI and engineering workstation both show the original, unchanged value.</p>
+    <p class="note">Loosely modeled on Stuxnet's pattern of falsifying operator-visible readings while manipulating the underlying process.</p>
+    <p>This exercise surfaced <strong>2 gap(s)</strong> in the objectives scorecard and <strong>1 gap(s)</strong> flagged during individual inject discussions.</p>
+
+    <div class="page-break"></div>
+    <h1>Inject-by-Inject Record</h1>
+    
+    <div class="inject-box">
+      <div class="inject-time">Inject 1 — T+0 min</div>
+      <p>A control engineer notices a centrifugal pump's actual speed, visible in historian trend data, has been running roughly 8% faster than its displayed and commanded setpoint for the last six hours — but the HMI shows everything as normal.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>Is this an OT security incident, an instrumentation fault, or unknown at this point? How do you decide?</li><li>What's your first action — and does it risk tipping off an active adversary if this turns out to be intentional?</li></ul>
+      <p><strong>Facilitator notes:</strong> Group split on whether this was an instrument fault or a security event. Controls Engineer wanted to recalibrate the speed transmitter first; IT Security pushed to treat it as suspicious from the start. Agreed to compare against a second, independent speed measurement before touching anything. Nobody mentioned preserving PLC state before investigating — a concern if this turns out to be deliberate.</p>
+      <p><strong>Assessment:</strong> <span class="rating-partial">Partially Handled</span></p>
+    </div>
+    <div class="inject-box">
+      <div class="inject-time">Inject 2 — T+30 min</div>
+      <p>Engineering confirms the PLC's actual running logic differs from the last known-good backup on file — an extra rung of logic exists that isn't present in the golden image.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>You now have strong evidence of unauthorized logic modification. Walk through the containment decision tree for this asset.</li><li>Do you isolate this controller immediately, or is there an argument for controlled monitoring first? What tips the decision either way?</li></ul>
+      <p><strong>Facilitator notes:</strong> No one could say where the golden-image backups live or when the last verified backup was taken (best guess: 'sometime last year'). Containment decision stalled for ~10 minutes while the group debated who could authorize isolating a running controller. The containment decision tree was not referenced until prompted.</p>
+      <p><strong>Assessment:</strong> <span class="rating-gap">Gap Identified</span></p>
+    </div>
+    <div class="inject-box">
+      <div class="inject-time">Inject 3 — T+1 hr</div>
+      <p>Safety engineering is consulted and confirms this pump feeds a process with no direct SIS relationship, but sustained overspeed operation could cause equipment damage and an unplanned shutdown within approximately 4 hours if uncorrected.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>Given this is not Tier 1/SIS-adjacent, does your urgency change? Should it?</li><li>Who has the authority to approve reverting to the golden image on a live production asset, and how fast can that approval happen?</li></ul>
+      <p><strong>Facilitator notes:</strong> Process Safety Engineer clearly explained the 4-hour window and why the asset is not SIS-adjacent. Plant Manager made a timely call: controlled ramp-down plus manual speed control while engineering prepares the revert. Good use of the safety data to set urgency.</p>
+      <p><strong>Assessment:</strong> <span class="rating-met">Well Handled</span></p>
+    </div>
+    <div class="inject-box">
+      <div class="inject-time">Inject 4 — T+3 hr</div>
+      <p>Forensic review of engineering workstation logs shows the unauthorized logic was pushed from a legitimate engineer's account, but at a time that engineer says they were not at their desk or logged in.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>This now looks like a compromised legitimate credential rather than an external-only intrusion. Does this change who you notify or how?</li><li>What does your post-incident review need to establish before this is considered closed?</li></ul>
+      <p><strong>Facilitator notes:</strong> Credential compromise changed the conversation — group agreed to reset the engineer's credentials and review all EWS accounts. Unclear whether Legal or HR is notified when a staff member's account is involved, and nobody knew the reporting expectations for a chemical facility in this situation.</p>
+      <p><strong>Assessment:</strong> <span class="rating-partial">Partially Handled</span></p>
+    </div>
+
+    <div class="page-break"></div>
+    <h1>Objectives Scorecard</h1>
+    <table class="report-table"><tr><th>Objective Category</th><th>Assessment</th></tr>
+    <tr><td>Detection &amp; Triage</td><td><span class="rating-partial">Partially Handled</span></td></tr>
+  
+    <tr><td>Containment Decision-Making</td><td><span class="rating-gap">Gap Identified</span></td></tr>
+  
+    <tr><td>Communication &amp; Escalation</td><td><span class="rating-partial">Partially Handled</span></td></tr>
+  
+    <tr><td>Regulatory Awareness</td><td><span class="rating-gap">Gap Identified</span></td></tr>
+  
+    <tr><td>Recovery &amp; Continuity</td><td><span class="rating-met">Well Handled</span></td></tr>
+  </table>
+
+    <h2>Lessons Learned</h2>
+    <p>Control logic backups are not verified or easy to find, which slowed the most important containment decision in the exercise. Authority to isolate or revert a running controller is not written down. Regulatory and reporting obligations for a cyber event at a chemical facility were not known by anyone in the room. Strengths: safety engineering input was fast and decisive, and operations was comfortable running the process manually.</p>
+
+    <h2>Follow-Up Actions</h2>
+    <table class="report-table"><tr><th>Action</th><th>Owner</th><th>Due Date</th><th>Status</th></tr>
+    <tr><td>Establish a quarterly verified backup of all PLC logic, stored offline with a documented location</td><td>Lead Controls Engineer</td><td>2026-10-31</td><td>In Progress</td></tr>
+  
+    <tr><td>Add a decision-authority matrix (isolate / revert / restart) to the Unauthorized Control Command playbook</td><td>Operations Superintendent</td><td>2026-10-15</td><td>Complete</td></tr>
+  
+    <tr><td>Brief the IR team on cyber incident reporting obligations for the facility</td><td>EHS Manager</td><td>2026-11-30</td><td>Open</td></tr>
+  
+    <tr><td>Enable logging of logic downloads on engineering workstations and review it weekly</td><td>IT Security Lead</td><td>2026-12-15</td><td>Open</td></tr>
+  </table>
+
+    <h2>Sign-Off</h2>
+    <table class="approval-table">
+      <tr><td style="width:33%;">Thomas Jackson, Sale Fish Marketing and Consulting</td><td style="width:33%;"></td><td style="width:33%;">November 21, 2026</td></tr>
+      <tr><td class="al">Facilitator</td><td class="al">Reviewed By</td><td class="al">Date</td></tr>
+    </table>
+
+    <div class="page-break"></div>
+    <h1>Methodology Note</h1>
+    <p>This exercise was generated by the Sale Fish Marketing and Consulting OT Tabletop Exercise Generator, using a scenario library modeled loosely on documented ICS incidents and cross-referenced to the same playbook library used by the companion OT Incident Response Companion tool. Findings from this exercise — particularly any gaps identified in the objectives scorecard — should feed back into your organization's incident response plan, training program, and Risk Register.</p>
+    <p class="note">Scenario library v1.1.0 (2026-11-21)</p>
+  </body></html>

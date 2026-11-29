@@ -77,14 +77,15 @@ function exportExerciseReport() {
       <div class="title">Tabletop Exercise Report</div>
       <p style="margin-top:30pt; font-size:13pt; font-weight:bold;">${esc(ex.title || scenario.title)}</p>
       <p style="font-size:11pt;">Scenario: ${esc(scenario.title)}</p>
-      <p style="font-size:11pt; color:#595959;">${esc(dateStr)}</p>
+      <p style="font-size:11pt; color:#595959;">Exercise date: ${esc(ex.exerciseDate || "—")}</p>
+      <p style="font-size:10pt; color:#595959;">Report generated ${esc(dateStr)}</p>
     </div>
 
     <div class="page-break"></div>
     <h1>Exercise Summary</h1>
     <table class="meta-table">
       <tr><td class="meta-label">Scenario:</td><td>${esc(scenario.title)}</td><td class="meta-label">Linked Playbook:</td><td>${esc(scenario.linkedPlaybook)}</td></tr>
-      <tr><td class="meta-label">Industry:</td><td>${esc(ex.industry || "—")}</td><td class="meta-label">Primary ATT&amp;CK Tactics:</td><td>${esc(scenario.primaryTactics.join(", "))}</td></tr>
+      <tr><td class="meta-label">Industry:</td><td>${esc(ex.industry ? industryLabel(ex.industry) : "—")}</td><td class="meta-label">Primary ATT&amp;CK Tactics:</td><td>${esc(scenario.primaryTactics.join(", "))}</td></tr>
       <tr><td class="meta-label">Facilitator:</td><td>${esc(ex.facilitator) || "—"}</td><td class="meta-label">Exercise Date:</td><td>${esc(ex.exerciseDate)}</td></tr>
       <tr><td class="meta-label">Participants:</td><td colspan="3">${esc(ex.participants) || "—"}</td></tr>
     </table>

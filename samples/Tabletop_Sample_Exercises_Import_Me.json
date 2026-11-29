@@ -1,0 +1,197 @@
+{
+  "exercises": {
+    "ex_sample_1": {
+      "id": "ex_sample_1",
+      "title": "Q3 Control Integrity Drill — Phantom Setpoint",
+      "titleAuto": false,
+      "scenarioId": "phantom-setpoint",
+      "industry": "Chemical",
+      "facilitator": "Thomas Jackson, Sale Fish Marketing and Consulting",
+      "participants": "Plant Manager; Operations Superintendent; Lead Controls Engineer; Process Safety Engineer; IT Security Lead; EHS Manager; Corporate Communications",
+      "exerciseDate": "2026-09-17",
+      "status": "complete",
+      "currentInjectIndex": 3,
+      "injectResponses": {
+        "0": {
+          "rating": "partial",
+          "notes": "Group split on whether this was an instrument fault or a security event. Controls Engineer wanted to recalibrate the speed transmitter first; IT Security pushed to treat it as suspicious from the start. Agreed to compare against a second, independent speed measurement before touching anything. Nobody mentioned preserving PLC state before investigating — a concern if this turns out to be deliberate."
+        },
+        "1": {
+          "rating": "gap",
+          "notes": "No one could say where the golden-image backups live or when the last verified backup was taken (best guess: 'sometime last year'). Containment decision stalled for ~10 minutes while the group debated who could authorize isolating a running controller. The containment decision tree was not referenced until prompted."
+        },
+        "2": {
+          "rating": "well",
+          "notes": "Process Safety Engineer clearly explained the 4-hour window and why the asset is not SIS-adjacent. Plant Manager made a timely call: controlled ramp-down plus manual speed control while engineering prepares the revert. Good use of the safety data to set urgency."
+        },
+        "3": {
+          "rating": "partial",
+          "notes": "Credential compromise changed the conversation — group agreed to reset the engineer's credentials and review all EWS accounts. Unclear whether Legal or HR is notified when a staff member's account is involved, and nobody knew the reporting expectations for a chemical facility in this situation."
+        }
+      },
+      "objectivesScorecard": {
+        "detection": "partial",
+        "containment": "gap",
+        "communication": "partial",
+        "regulatory": "gap",
+        "recovery": "well"
+      },
+      "lessonsLearned": "Control logic backups are not verified or easy to find, which slowed the most important containment decision in the exercise. Authority to isolate or revert a running controller is not written down. Regulatory and reporting obligations for a cyber event at a chemical facility were not known by anyone in the room. Strengths: safety engineering input was fast and decisive, and operations was comfortable running the process manually.",
+      "followUps": [
+        {
+          "action": "Establish a quarterly verified backup of all PLC logic, stored offline with a documented location",
+          "owner": "Lead Controls Engineer",
+          "dueDate": "2026-10-31",
+          "status": "In Progress"
+        },
+        {
+          "action": "Add a decision-authority matrix (isolate / revert / restart) to the Unauthorized Control Command playbook",
+          "owner": "Operations Superintendent",
+          "dueDate": "2026-10-15",
+          "status": "Complete"
+        },
+        {
+          "action": "Brief the IR team on cyber incident reporting obligations for the facility",
+          "owner": "EHS Manager",
+          "dueDate": "2026-11-30",
+          "status": "Open"
+        },
+        {
+          "action": "Enable logging of logic downloads on engineering workstations and review it weekly",
+          "owner": "IT Security Lead",
+          "dueDate": "2026-12-15",
+          "status": "Open"
+        }
+      ],
+      "createdAt": "2026-09-17T14:00:00.000Z",
+      "completedAt": "2026-09-17T17:10:00.000Z"
+    },
+    "ex_sample_2": {
+      "id": "ex_sample_2",
+      "title": "Annual Grid Resilience Tabletop",
+      "titleAuto": false,
+      "scenarioId": "grid-down",
+      "industry": "P&U",
+      "facilitator": "Thomas Jackson, Sale Fish Marketing and Consulting",
+      "participants": "VP Transmission & Distribution; SCADA Manager; System Operations Supervisor; Substation Maintenance Lead; CISO; Compliance Manager; Media Relations",
+      "exerciseDate": "2026-10-08",
+      "status": "complete",
+      "currentInjectIndex": 3,
+      "injectResponses": {
+        "0": {
+          "rating": "well",
+          "notes": "System Operations Supervisor named the first call list immediately (SCADA Manager, VP T&D, CISO) and set a 10-minute target. Strong debate on re-closing breakers: the group agreed not to re-close remotely until the command source was understood, and to dispatch crews for manual switching instead."
+        },
+        "1": {
+          "rating": "partial",
+          "notes": "Good recognition that 'valid protocol, valid source' does not mean authorized. Agreed to disable the jump host account and pull its network cable. However, nobody could confirm whether the same jump host reaches other substations — the asset inventory doesn't record which jump hosts reach which sites."
+        },
+        "2": {
+          "rating": "partial",
+          "notes": "Escalated to the full crisis team. Compliance Manager knew a regulatory report is required but was unsure of the exact deadline and whether it starts at detection or at confirmation. Group realized the reporting clock had likely already started at T+0."
+        },
+        "3": {
+          "rating": "well",
+          "notes": "Media Relations had a holding statement template ready and a single spokesperson identified. VP T&D framed the business case for removing persistent remote paths into substations. A clear owner was named."
+        }
+      },
+      "objectivesScorecard": {
+        "detection": "well",
+        "containment": "partial",
+        "communication": "well",
+        "regulatory": "gap",
+        "recovery": "well"
+      },
+      "lessonsLearned": "Operations and communications performed well. Manual switching restored service quickly and the team showed good restraint on remote re-closing. The main gaps were knowing which jump hosts reach which substations and knowing exactly when regulatory reporting deadlines start.",
+      "followUps": [
+        {
+          "action": "Map every remote access path (jump hosts, VPNs, vendor links) to the substations it reaches",
+          "owner": "SCADA Manager",
+          "dueDate": "2026-12-01",
+          "status": "In Progress"
+        },
+        {
+          "action": "Write a one-page regulatory reporting timeline (triggers, deadlines, who files) into the IR plan",
+          "owner": "Compliance Manager",
+          "dueDate": "2026-11-15",
+          "status": "Open"
+        },
+        {
+          "action": "Require jump host access only during scheduled maintenance windows, with automatic disable",
+          "owner": "CISO",
+          "dueDate": "2027-01-31",
+          "status": "Open"
+        }
+      ],
+      "createdAt": "2026-10-08T15:00:00.000Z",
+      "completedAt": "2026-10-08T18:05:00.000Z"
+    },
+    "ex_sample_3": {
+      "id": "ex_sample_3",
+      "title": "IT/OT Ransomware Spillover Exercise",
+      "titleAuto": false,
+      "scenarioId": "spillover",
+      "industry": "Manufacturing",
+      "facilitator": "Thomas Jackson, Sale Fish Marketing and Consulting",
+      "participants": "Plant Manager; CIO; IT Security Manager; OT Network Engineer; Production Planning Manager; Quality Manager; HR Business Partner",
+      "exerciseDate": "2026-11-05",
+      "status": "complete",
+      "currentInjectIndex": 3,
+      "injectResponses": {
+        "0": {
+          "rating": "partial",
+          "notes": "Strong disagreement: CIO favored isolating the Industrial DMZ immediately; Plant Manager worried about losing MES and shipping systems. No pre-agreed criteria for precautionary isolation exist, so the decision depended on who argued loudest."
+        },
+        "1": {
+          "rating": "gap",
+          "notes": "The group discovered that no one has documented authority to isolate the DMZ — IT assumed OT owned it, OT assumed IT did. Production Planning was not in the decision loop, even though they absorb the cost. It took 20 minutes of exercise time to reach a decision."
+        },
+        "2": {
+          "rating": "partial",
+          "notes": "The historian mirror pull was news to most of the room. OT Network Engineer confirmed the mirror uses a shared service account that also exists on the corporate domain. The group agreed this account should be rotated, but no one owns it."
+        },
+        "3": {
+          "rating": "gap",
+          "notes": "No defined criteria for restoring connectivity. Group improvised a checklist (clean domain controllers, rotated shared credentials, EDR coverage confirmed) but admitted it would not have existed in a real event. Plant could run about 3 days without MES before shipping is affected — nobody had quantified this before today."
+        }
+      },
+      "objectivesScorecard": {
+        "detection": "well",
+        "containment": "gap",
+        "communication": "partial",
+        "regulatory": "partial",
+        "recovery": "gap"
+      },
+      "lessonsLearned": "Detection and IT-side response are mature, but the IT/OT boundary decisions are not owned by anyone. Precautionary isolation and restoration both lack written criteria, and the shared historian service account is a real spillover path. Knowing how long the plant can run without MES (about 3 days) is useful planning data that came out of this exercise.",
+      "followUps": [
+        {
+          "action": "Assign a single owner and written criteria for precautionary Industrial DMZ isolation",
+          "owner": "CIO and Plant Manager (joint)",
+          "dueDate": "2026-12-05",
+          "status": "Open"
+        },
+        {
+          "action": "Remove the shared historian service account from the corporate domain and rotate its credentials",
+          "owner": "OT Network Engineer",
+          "dueDate": "2026-11-26",
+          "status": "In Progress"
+        },
+        {
+          "action": "Write a restore-connectivity checklist into the IT-Originated Ransomware playbook",
+          "owner": "IT Security Manager",
+          "dueDate": "2026-12-19",
+          "status": "Open"
+        },
+        {
+          "action": "Document how long each production line can run without MES and ERP",
+          "owner": "Production Planning Manager",
+          "dueDate": "2027-01-15",
+          "status": "Open"
+        }
+      ],
+      "createdAt": "2026-11-05T15:30:00.000Z",
+      "completedAt": "2026-11-05T18:30:00.000Z"
+    }
+  },
+  "activeId": null
+}

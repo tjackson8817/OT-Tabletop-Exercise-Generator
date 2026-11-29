@@ -11,7 +11,7 @@ function newExercise() {
   const id = "ex_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
   const now = new Date().toISOString();
   return {
-    id, title: "", scenarioId: null, industry: null,
+    id, title: "", titleAuto: true, scenarioId: null, industry: null,
     facilitator: "", participants: "", exerciseDate: new Date().toISOString().slice(0, 10),
     status: "in_progress",
     currentInjectIndex: 0,
@@ -31,7 +31,11 @@ function loadPortfolio() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      portfolio.exercises = parsed.exercises || {};
+      portfolio.exercises = {};
+      Object.values(parsed.exercises || {}).forEach(raw => {
+        const ex = normalizeExercise(raw);
+        if (ex) portfolio.exercises[ex.id] = ex;
+      });
       portfolio.activeId = parsed.activeId || null;
     }
   } catch (e) {}
@@ -61,11 +65,11 @@ function renderDashboard() {
       <td>${scenario ? esc(scenario.title) : "—"}</td>
       <td>${ex.industry ? esc(industryLabel(ex.industry)) : "—"}</td>
       <td>${esc(ex.facilitator) || "—"}</td>
-      <td>${ex.exerciseDate}</td>
+      <td>${esc(ex.exerciseDate)}</td>
       <td>${ex.status === "complete" ? '<span class="risk-badge closed">COMPLETE</span>' : '<span class="risk-badge active">IN PROGRESS</span>'}</td>
       <td style="white-space:nowrap;">
-        <button class="btn btn-ghost btn-sm" data-action="open" data-id="${id}">${ex.status === "complete" ? "View" : "Resume"}</button>
-        <button class="btn btn-ghost btn-sm" data-action="delete" data-id="${id}">Delete</button>
+        <button class="btn btn-ghost btn-sm" data-action="open" data-id="${escAttr(id)}">${ex.status === "complete" ? "View" : "Resume"}</button>
+        <button class="btn btn-ghost btn-sm" data-action="delete" data-id="${escAttr(id)}">Delete</button>
       </td>
     `;
     tbody.appendChild(tr);
@@ -85,7 +89,8 @@ function industryLabel(ind) {
 
 function renderProgramMetrics(completed) {
   const el = document.getElementById("program-metrics");
-  if (!completed.length) { el.innerHTML = ""; return; }
+  // Program-level patterns need at least two completed exercises to mean anything
+  if (completed.length < 2) { el.innerHTML = ""; return; }
 
   const gapCounts = { detection: 0, containment: 0, communication: 0, regulatory: 0, recovery: 0 };
   completed.forEach(ex => {
@@ -122,6 +127,14 @@ function openExercise(id) {
   portfolio.activeId = id;
   savePortfolio();
   const ex = activeExercise();
+  if (!ex) return;
+  if (ex.scenarioId && !scenarioFor(ex)) {
+    // e.g. an imported exercise whose scenario isn't in this library version
+    alert("This exercise uses a scenario that isn't in this version of the scenario library. Pick a scenario to continue.");
+    ex.scenarioId = null;
+    ex.status = "in_progress";
+    savePortfolio();
+  }
   if (ex.status === "complete") {
     showScreen("wrapup");
     renderWrapup();
@@ -165,7 +178,16 @@ function renderSetup() {
     const card = document.createElement("div");
     card.className = "scenario-card" + (ex.industry === ind ? " selected" : "");
     card.innerHTML = `<div class="sc-title">${ind}</div><div class="sc-premise">${industryLabel(ind)}</div>`;
-    card.onclick = () => { ex.industry = ind; savePortfolio(); renderSetup(); };
+    card.onclick = () => {
+      ex.industry = ind;
+      // Drop a previously chosen scenario that doesn't fit the new industry
+      const chosen = scenarioFor(ex);
+      if (chosen && chosen.industryFit !== "all" && chosen.industryFit !== ind) {
+        ex.scenarioId = null;
+        if (ex.titleAuto) ex.title = "";
+      }
+      savePortfolio(); renderSetup();
+    };
     indGrid.appendChild(card);
   });
 
@@ -183,7 +205,12 @@ function renderSetup() {
         <div class="sc-premise">${esc(s.premise)}</div>
         <div><span class="sc-tag">${esc(s.linkedPlaybook)}</span></div>
       `;
-      card.onclick = () => { ex.scenarioId = s.id; if (!ex.title) ex.title = s.title; savePortfolio(); renderSetup(); };
+      card.onclick = () => {
+        ex.scenarioId = s.id;
+        // Default the title to the scenario name unless the facilitator typed their own
+        if (!ex.title || ex.titleAuto) { ex.title = s.title; ex.titleAuto = true; }
+        savePortfolio(); renderSetup();
+      };
       scenarioGrid.appendChild(card);
     });
   }
@@ -194,11 +221,25 @@ function renderSetup() {
 function commitSetupFields() {
   const ex = activeExercise();
   if (!ex) return;
-  ex.title = document.getElementById("input-exercise-title").value.trim();
+  const typedTitle = document.getElementById("input-exercise-title").value.trim();
+  if (typedTitle !== ex.title) ex.titleAuto = typedTitle === "";
+  ex.title = typedTitle;
   ex.facilitator = document.getElementById("input-facilitator").value.trim();
   ex.participants = document.getElementById("input-participants").value.trim();
   ex.exerciseDate = document.getElementById("input-exercise-date").value;
   savePortfolio();
+}
+
+function cancelSetup() {
+  // Don't leave an empty "(untitled)" record behind when setup is abandoned
+  const ex = activeExercise();
+  if (ex && !ex.scenarioId && ex.status !== "complete") {
+    delete portfolio.exercises[ex.id];
+    portfolio.activeId = null;
+    savePortfolio();
+  }
+  showScreen("dashboard");
+  renderDashboard();
 }
 
 function beginExercise() {
@@ -395,16 +436,41 @@ function importJSONFile(file) {
   reader.onload = () => {
     try {
       const data = JSON.parse(reader.result);
-      if (data.exercises) { Object.assign(portfolio.exercises, data.exercises); }
-      else if (data.id) { portfolio.exercises[data.id] = data; }
+      let incoming;
+      if (data && data.exercises && typeof data.exercises === "object") incoming = Object.values(data.exercises);
+      else if (data && data.id) incoming = [data];
       else { alert("This file doesn't look like a valid exercise export."); return; }
+      let count = 0;
+      incoming.forEach(raw => {
+        const ex = normalizeExercise(raw);
+        if (ex) { portfolio.exercises[ex.id] = ex; count++; }
+      });
+      if (!count) { alert("No valid exercises were found in this file."); return; }
       savePortfolio();
       renderDashboard();
-      alert("Import complete.");
+      alert(`Import complete: ${count} exercise(s).`);
     } catch (e) { alert("Could not read this file as valid JSON: " + e.message); }
   };
   reader.readAsText(file);
 }
+// Fill in any missing fields so older or hand-edited exports can't break the app
+function normalizeExercise(raw) {
+  if (!raw || typeof raw !== "object" || !raw.id) return null;
+  const base = newExercise();
+  const ex = Object.assign(base, raw);
+  ex.id = String(raw.id);
+  ex.titleAuto = raw.titleAuto === undefined ? false : !!raw.titleAuto;
+  if (!ex.injectResponses || typeof ex.injectResponses !== "object") ex.injectResponses = {};
+  if (!ex.objectivesScorecard || typeof ex.objectivesScorecard !== "object") ex.objectivesScorecard = {};
+  if (!Array.isArray(ex.followUps)) ex.followUps = [];
+  if (typeof ex.currentInjectIndex !== "number" || ex.currentInjectIndex < 0) ex.currentInjectIndex = 0;
+  const s = SCENARIOS.find(x => x.id === ex.scenarioId);
+  if (s && ex.currentInjectIndex > s.injects.length - 1) ex.currentInjectIndex = s.injects.length - 1;
+  if (!ex.createdAt || isNaN(new Date(ex.createdAt))) ex.createdAt = new Date().toISOString();
+  if (ex.status !== "complete") ex.status = "in_progress";
+  return ex;
+}
+
 function downloadBlob(content, mime, filename) {
   const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
@@ -428,7 +494,7 @@ function initApp() {
   showScreen("dashboard");
 
   document.getElementById("btn-new-exercise").addEventListener("click", openNewExerciseSetup);
-  document.getElementById("btn-setup-cancel").addEventListener("click", () => { showScreen("dashboard"); renderDashboard(); });
+  document.getElementById("btn-setup-cancel").addEventListener("click", cancelSetup);
   document.getElementById("btn-begin-exercise").addEventListener("click", beginExercise);
   ["input-exercise-title", "input-facilitator", "input-participants", "input-exercise-date"].forEach(id => {
     document.getElementById(id).addEventListener("input", commitSetupFields);

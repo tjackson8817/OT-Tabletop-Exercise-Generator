@@ -1,0 +1,128 @@
+﻿
+  <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+  <head><meta charset="utf-8"><title>Tabletop Exercise Report</title>
+  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View></w:WordDocument></xml><![endif]-->
+  <style>
+  body { font-family: Calibri, Arial, sans-serif; color: #1a1a1a; font-size: 11pt; }
+  h1 { color: #1F3864; font-size: 22pt; margin-bottom: 4pt; }
+  h2 { color: #1F3864; font-size: 15pt; margin-top: 22pt; border-bottom: 2pt solid #1F3864; padding-bottom: 4pt; }
+  h3 { color: #5B4B8A; font-size: 12pt; margin-top: 16pt; }
+  .cover { text-align: center; margin-top: 90pt; }
+  .cover .company { font-size: 16pt; font-weight: bold; color: #1F3864; letter-spacing: 1pt; }
+  .cover .tagline { font-size: 11pt; color: #595959; font-style: italic; margin-bottom: 40pt; }
+  .cover .title { font-size: 24pt; font-weight: bold; color: #5B4B8A; }
+  .meta-table td { padding: 3pt 10pt 3pt 0; font-size: 10.5pt; }
+  .meta-label { color: #595959; }
+  table.report-table { border-collapse: collapse; width: 100%; margin: 8pt 0 14pt 0; }
+  table.report-table th { background: #1F3864; color: white; padding: 6pt 8pt; font-size: 9pt; text-align: left; }
+  table.report-table td { border: 1pt solid #cccccc; padding: 6pt 8pt; font-size: 9pt; }
+  .inject-box { border: 1pt solid #cccccc; border-left: 4pt solid #5B4B8A; padding: 8pt 12pt; margin: 10pt 0; }
+  .inject-time { font-weight: bold; color: #5B4B8A; font-size: 9.5pt; text-transform: uppercase; }
+  .rating-met { color: #2E7D32; font-weight: bold; }
+  .rating-partial { color: #B7950B; font-weight: bold; }
+  .rating-gap { color: #C0392B; font-weight: bold; }
+  .rating-none { color: #7F8C8D; }
+  .page-break { page-break-before: always; }
+  .note { font-size: 9.5pt; color: #595959; font-style: italic; }
+  .approval-table { border-collapse: collapse; margin-top: 20pt; width: 100%; }
+  .approval-table td { border-bottom: 1pt solid #999999; padding: 18pt 8pt 4pt 0; font-size: 10pt; }
+  .approval-table .al { color: #595959; font-size: 8.5pt; }
+</style></head>
+  <body>
+    <div class="cover">
+      <div class="company">SALE FISH MARKETING AND CONSULTING</div>
+      <div class="tagline">OT Cybersecurity Practice</div>
+      <div class="title">Tabletop Exercise Report</div>
+      <p style="margin-top:30pt; font-size:13pt; font-weight:bold;">IT/OT Ransomware Spillover Exercise</p>
+      <p style="font-size:11pt;">Scenario: Spillover</p>
+      <p style="font-size:11pt; color:#595959;">Exercise date: 2026-11-05</p>
+      <p style="font-size:10pt; color:#595959;">Report generated November 21, 2026</p>
+    </div>
+
+    <div class="page-break"></div>
+    <h1>Exercise Summary</h1>
+    <table class="meta-table">
+      <tr><td class="meta-label">Scenario:</td><td>Spillover</td><td class="meta-label">Linked Playbook:</td><td>IT-Originated Ransomware — OT Spillover Precaution</td></tr>
+      <tr><td class="meta-label">Industry:</td><td>Manufacturing</td><td class="meta-label">Primary ATT&amp;CK Tactics:</td><td>Initial Access, Impact</td></tr>
+      <tr><td class="meta-label">Facilitator:</td><td>Thomas Jackson, Sale Fish Marketing and Consulting</td><td class="meta-label">Exercise Date:</td><td>2026-11-05</td></tr>
+      <tr><td class="meta-label">Participants:</td><td colspan="3">Plant Manager; CIO; IT Security Manager; OT Network Engineer; Production Planning Manager; Quality Manager; HR Business Partner</td></tr>
+    </table>
+    <p><strong>Premise:</strong> The enterprise IT SOC confirms active ransomware on the corporate network. OT has had no confirmed impact — yet.</p>
+    <p class="note">Loosely modeled on the Colonial Pipeline ransomware incident (2021).</p>
+    <p>This exercise surfaced <strong>2 gap(s)</strong> in the objectives scorecard and <strong>2 gap(s)</strong> flagged during individual inject discussions.</p>
+
+    <div class="page-break"></div>
+    <h1>Inject-by-Inject Record</h1>
+    
+    <div class="inject-box">
+      <div class="inject-time">Inject 1 — T+0 min</div>
+      <p>IT Security notifies you that ransomware has been confirmed encrypting files on the corporate network, including systems in the same domain as some business-side reporting tools. OT systems report no anomalies at this time.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>OT has no confirmed impact — do you take any OT-side action anyway? What's the argument for and against acting preemptively?</li><li>Who makes the call on whether to precautionarily isolate the Industrial DMZ, and how fast can that decision be made?</li></ul>
+      <p><strong>Facilitator notes:</strong> Strong disagreement: CIO favored isolating the Industrial DMZ immediately; Plant Manager worried about losing MES and shipping systems. No pre-agreed criteria for precautionary isolation exist, so the decision depended on who argued loudest.</p>
+      <p><strong>Assessment:</strong> <span class="rating-partial">Partially Handled</span></p>
+    </div>
+    <div class="inject-box">
+      <div class="inject-time">Inject 2 — T+45 min</div>
+      <p>IT cannot yet confirm whether the ransomware has reached any system with a network path into the Industrial DMZ. They recommend erring toward isolation given the uncertainty.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>Precautionary DMZ isolation likely disrupts historian data flow to the business and possibly remote engineering support. Who absorbs that operational cost, and are they in the room for this decision?</li><li>How do you communicate this decision to plant operations staff who are not experiencing any OT-side problem themselves?</li></ul>
+      <p><strong>Facilitator notes:</strong> The group discovered that no one has documented authority to isolate the DMZ — IT assumed OT owned it, OT assumed IT did. Production Planning was not in the decision loop, even though they absorb the cost. It took 20 minutes of exercise time to reach a decision.</p>
+      <p><strong>Assessment:</strong> <span class="rating-gap">Gap Identified</span></p>
+    </div>
+    <div class="inject-box">
+      <div class="inject-time">Inject 3 — T+6 hr</div>
+      <p>IT confirms the ransomware did reach a file server that had a scheduled data pull from the OT historian mirror, though the mirror itself shows no signs of compromise.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>Does this change your assessment of how close this came to actually reaching OT?</li><li>What's your organization's stance on operating without corporate IT services (email, ERP, business reporting) for an extended period, if that's what full containment requires?</li></ul>
+      <p><strong>Facilitator notes:</strong> The historian mirror pull was news to most of the room. OT Network Engineer confirmed the mirror uses a shared service account that also exists on the corporate domain. The group agreed this account should be rotated, but no one owns it.</p>
+      <p><strong>Assessment:</strong> <span class="rating-partial">Partially Handled</span></p>
+    </div>
+    <div class="inject-box">
+      <div class="inject-time">Inject 4 — T+2 days</div>
+      <p>IT's enterprise recovery is expected to take another 3-5 days. Plant leadership asks whether it's safe to restore full DMZ connectivity now.</p>
+      <p><strong>Discussion prompts:</strong></p>
+      <ul><li>What conditions need to be met on the IT side before you'd recommend restoring OT-side connectivity?</li><li>What would you do differently next time to make this decision faster and less disruptive to make?</li></ul>
+      <p><strong>Facilitator notes:</strong> No defined criteria for restoring connectivity. Group improvised a checklist (clean domain controllers, rotated shared credentials, EDR coverage confirmed) but admitted it would not have existed in a real event. Plant could run about 3 days without MES before shipping is affected — nobody had quantified this before today.</p>
+      <p><strong>Assessment:</strong> <span class="rating-gap">Gap Identified</span></p>
+    </div>
+
+    <div class="page-break"></div>
+    <h1>Objectives Scorecard</h1>
+    <table class="report-table"><tr><th>Objective Category</th><th>Assessment</th></tr>
+    <tr><td>Detection &amp; Triage</td><td><span class="rating-met">Well Handled</span></td></tr>
+  
+    <tr><td>Containment Decision-Making</td><td><span class="rating-gap">Gap Identified</span></td></tr>
+  
+    <tr><td>Communication &amp; Escalation</td><td><span class="rating-partial">Partially Handled</span></td></tr>
+  
+    <tr><td>Regulatory Awareness</td><td><span class="rating-partial">Partially Handled</span></td></tr>
+  
+    <tr><td>Recovery &amp; Continuity</td><td><span class="rating-gap">Gap Identified</span></td></tr>
+  </table>
+
+    <h2>Lessons Learned</h2>
+    <p>Detection and IT-side response are mature, but the IT/OT boundary decisions are not owned by anyone. Precautionary isolation and restoration both lack written criteria, and the shared historian service account is a real spillover path. Knowing how long the plant can run without MES (about 3 days) is useful planning data that came out of this exercise.</p>
+
+    <h2>Follow-Up Actions</h2>
+    <table class="report-table"><tr><th>Action</th><th>Owner</th><th>Due Date</th><th>Status</th></tr>
+    <tr><td>Assign a single owner and written criteria for precautionary Industrial DMZ isolation</td><td>CIO and Plant Manager (joint)</td><td>2026-12-05</td><td>Open</td></tr>
+  
+    <tr><td>Remove the shared historian service account from the corporate domain and rotate its credentials</td><td>OT Network Engineer</td><td>2026-11-26</td><td>In Progress</td></tr>
+  
+    <tr><td>Write a restore-connectivity checklist into the IT-Originated Ransomware playbook</td><td>IT Security Manager</td><td>2026-12-19</td><td>Open</td></tr>
+  
+    <tr><td>Document how long each production line can run without MES and ERP</td><td>Production Planning Manager</td><td>2027-01-15</td><td>Open</td></tr>
+  </table>
+
+    <h2>Sign-Off</h2>
+    <table class="approval-table">
+      <tr><td style="width:33%;">Thomas Jackson, Sale Fish Marketing and Consulting</td><td style="width:33%;"></td><td style="width:33%;">November 21, 2026</td></tr>
+      <tr><td class="al">Facilitator</td><td class="al">Reviewed By</td><td class="al">Date</td></tr>
+    </table>
+
+    <div class="page-break"></div>
+    <h1>Methodology Note</h1>
+    <p>This exercise was generated by the Sale Fish Marketing and Consulting OT Tabletop Exercise Generator, using a scenario library modeled loosely on documented ICS incidents and cross-referenced to the same playbook library used by the companion OT Incident Response Companion tool. Findings from this exercise — particularly any gaps identified in the objectives scorecard — should feed back into your organization's incident response plan, training program, and Risk Register.</p>
+    <p class="note">Scenario library v1.1.0 (2026-11-21)</p>
+  </body></html>
